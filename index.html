@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant - Simplotel Assignment</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <ul class="nav-list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#order">Order</a></li>
+                <li><a href="#food">Food</a></li>
+                <li><a href="#restaurant">Restaurant</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+                <li><a href="#contact"><img src="images/menu-bar.png" class="hamburger-menu" alt="Menu" /></a></li>
+            </ul>
+            <button class="menu-toggle">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="hero">
+        <section class="hero-content">
+            <div class="hero-text">
+                <h1>LOREM IPSUM</h1>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas metus quam, rhoncus euismod lorem, sollicitudin viverra eros. Donec dictum luctus quam ut tristique. Curabitur nec faucibus purus.</p>
+                <p>Quisque congue sem nec justo mollis, in tincidunt erat pretium.</p>
+                <p>Sed pulvinar, massa ac porta viverra.</p>
+                <button class="cta-button">Click Me</button>
+            </div>
+            <div class="hero-image">
+                <img src="images/burger.jpg" alt="Delicious burger with fries" loading="lazy">
+            </div>
+        </section>
+    </main>
+
+    <!-- Gallery Section -->
+    <section class="second-section">
+        <div class="gallery">
+            <div class="gallery-grid">
+                <!-- Top left image -->
+                <div class="gallery-item">
+                    <img src="images/lightstreet.jpg" alt="Neon stage sign" loading="lazy">
+                </div>
+                <!-- Bottom left image -->
+                <div class="gallery-item">
+                    <img src="images/street.jpg" alt="Street cafe" loading="lazy">
+                </div>
+                <!-- Right image (food - spans full height) -->
+                <div class="gallery-item">
+                    <img src="images/shrimp.jpg" alt="Food dishes on table" loading="lazy">
+                </div>
+            </div>
+            <div class="gallery-cta">
+                <p class="small-text">LOREM IPSUM</p>
+                <h2>LOREM IPSUM<br>SET ADEMIR</h2>
+                <button class="cta-arrow">Click →</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Toggle Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navList = document.querySelector('.nav-list');
+            
+            // Toggle mobile menu
+            menuToggle.addEventListener('click', function() {
+                navList.classList.toggle('active');
+                
+                // Change hamburger icon to X when menu is open
+                if (navList.classList.contains('active')) {
+                    menuToggle.innerHTML = '✕';
+                } else {
+                    menuToggle.innerHTML = '☰';
+                }
+            });
+            
+            // Close mobile menu when clicking on nav links
+            const navLinks = document.querySelectorAll('.nav-list a');
+            navLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    navList.classList.remove('active');
+                    menuToggle.innerHTML = '☰';
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(event) {
+                const isClickInsideNav = navList.contains(event.target) || menuToggle.contains(event.target);
+                
+                if (!isClickInsideNav && navList.classList.contains('active')) {
+                    navList.classList.remove('active');
+                    menuToggle.innerHTML = '☰';
+                }
+            });
+            
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    navList.classList.remove('active');
+                    menuToggle.innerHTML = '☰';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
